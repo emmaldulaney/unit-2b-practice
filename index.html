@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- saved from url=(0077)file:///Users/emmadulaney/Downloads/unit_2_b_common_misses_clean_website.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 2B — Practice Problems (Proportions &amp; CIs)</title>
+  <style>
+    /* Clean theme with light/dark support */
+    :root{
+      --bg:#f8fafc; --text:#0f172a; --muted:#475569; --card:#ffffff; --border:#e2e8f0;
+      --accent:#2563eb; --accent-contrast:#ffffff; --danger:#dc2626; --ok:#16a34a; --codebg:#0b1220; --codetext:#e5edf6;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0b1220; --text:#e5edf6; --muted:#94a3b8; --card:#0f172a; --border:#1f2937; --accent:#60a5fa; --accent-contrast:#0b1220; --danger:#fb7185; --ok:#34d399; --codebg:#0b1220; --codetext:#e5edf6; }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    header{padding:28px 20px;text-align:center;border-bottom:1px solid var(--border)}
+    h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px);letter-spacing:.2px}
+    h2{margin:18px 0 8px;font-size:20px}
+    p{margin:8px 0;color:var(--muted)}
+    .container{max-width:1150px;margin:0 auto;padding:20px}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.06);padding:18px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+    select,button{background:var(--card);color:var(--text);border:1px solid var(--border);padding:10px 12px;border-radius:10px;outline:none}
+    button{cursor:pointer;transition:.18s transform,.18s box-shadow}
+    button:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+    .accent{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent)}
+    .muted{background:var(--card)}
+    .code,.problem{white-space:pre-wrap;border:1px solid var(--border);border-radius:12px;padding:14px;min-height:120px}
+    .problem{background:var(--card);color:var(--text)}
+    .code{background:var(--codebg);color:var(--codetext);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;tab-size:2}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--border);color:var(--muted);font-size:12px}
+    .small{font-size:13px;color:var(--muted)}
+    .status{margin-top:8px;font-size:13px}
+    .status.ok{color:var(--ok)}
+    .status.fail{color:var(--danger)}
+    .hint{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unit 2B — Practice Problems</h1>
+    <p class="small">Focus: one‑ and two‑proportion standard errors, margins of error, 95% confidence intervals, and planning sample size. Every prompt avoids the original homework wording.</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <h2>1) Choose a practice type</h2>
+        <p class="small">Pick a topic and click <b>Randomize</b> to generate fresh numbers. Copy or download the starter R code.</p>
+        <label class="small" for="scenario">Topic</label><br>
+        <select id="scenario"><option value="One Proportion — SE, ME, CI">One Proportion — SE, ME, CI</option><option value="Two Proportions — CI &amp; Test">Two Proportions — CI &amp; Test</option><option value="Plan n for Target ME (Worst‑Case)">Plan n for Target ME (Worst‑Case)</option><option value="Plan n with Pilot p">Plan n with Pilot p</option><option value="Same Gap, Different n">Same Gap, Different n</option></select>
+        <div class="toolbar">
+          <button id="randomize" class="accent">🎲 Randomize</button>
+          <button id="copyProblem" class="muted">📋 Copy problem</button>
+          <button id="selectProblem" class="muted">🔍 Select problem</button>
+        </div>
+        <h2>Generated problem</h2>
+        <div id="problem" class="problem" tabindex="0" aria-label="Generated problem text">A survey finds 209 "yes" out of n=281.
+(a) Compute 
+p̂, SE, and the 95% margin of error (use ME ≈ 2·SE).
+(b) Give the 95% confidence interval for p.
+(c) In one sentence, interpret your CI in frequentist terms.</div>
+        <div id="problemStatus" class="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>2) Starter R code</h2>
+        <p class="hint">Code uses clear steps and prints the key quantities. Adjust as needed.</p>
+        <div id="code" class="code" tabindex="0" aria-label="Starter R code"># One proportion: SE, ME, 95% CI
+ x &lt;- 209; n &lt;- 281
+ p.hat &lt;- x/n
+ SE &lt;- sqrt(p.hat*(1-p.hat)/n)
+ ME &lt;- 2*SE
+ CI &lt;- p.hat + c(-1,1)*ME
+ list(p.hat=p.hat, SE=SE, ME=ME, CI=CI)</div>
+        <div class="toolbar">
+          <button id="copyCode" class="accent">📋 Copy R code</button>
+          <button id="selectCode" class="muted">🔍 Select code</button>
+          <button id="downloadCode" class="muted">⬇️ Download .R</button>
+        </div>
+        <div id="codeStatus" class="status"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Generate a mixed set (5 problems)</h2>
+      <p class="small">Creates five randomized prompts (one per topic where possible) for a quick practice set.</p>
+      <div class="toolbar">
+        <button id="makeSet" class="accent">🧩 Make set</button>
+        <button id="copySet" class="muted">📋 Copy set</button>
+      </div>
+      <div id="setOut" class="problem" style="min-height:80px"></div>
+      <div id="setStatus" class="status"></div>
+    </div>
+  </div>
+
+<script>
+// ---------- Utilities ----------
+function rngInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function round(x,k){const p=10**k; return Math.round(x*p)/p}
+
+// ---------- Practice generators ----------
+// Each function returns {text, code}
+const scenarios = {
+  "One Proportion — SE, ME, CI": () => {
+    const n = rngInt(180, 600);
+    const x = rngInt(Math.floor(0.1*n), Math.floor(0.8*n));
+    const level = 95; // classic 2*SE
+    const text = `A survey finds ${x} "yes" out of n=${n}.\n(a) Compute \np̂, SE, and the ${level}% margin of error (use ME ≈ 2·SE).\n(b) Give the ${level}% confidence interval for p.\n(c) In one sentence, interpret your CI in frequentist terms.`
+    const code = `# One proportion: SE, ME, 95% CI\n x <- ${x}; n <- ${n}\n p.hat <- x/n\n SE <- sqrt(p.hat*(1-p.hat)/n)\n ME <- 2*SE\n CI <- p.hat + c(-1,1)*ME\n list(p.hat=p.hat, SE=SE, ME=ME, CI=CI)`
+    return {text, code};
+  },
+
+  "Two Proportions — CI & Test": () => {
+    const n1 = rngInt(120, 800), n2 = rngInt(120, 800);
+    const p1 = pick([0.22,0.28,0.33,0.37,0.41]);
+    const p2 = pick([0.18,0.24,0.29,0.36,0.42]);
+    const x1 = Math.max(1, Math.round(p1*n1));
+    const x2 = Math.max(1, Math.round(p2*n2));
+    const text = `Two groups were observed: group1 had ${x1}/${n1} "successes", group2 had ${x2}/${n2}.\n(a) Construct a ${95}% CI for (p1 − p2).\n(b) Conduct a two‑sided test of H0: p1 = p2. Report the p‑value and conclusion.`
+    const code = `# Two proportions: 95% CI & test\n x1 <- ${x1}; n1 <- ${n1}; x2 <- ${x2}; n2 <- ${n2}\n pt <- prop.test(c(x1,x2), c(n1,n2))\n list(diff_CI = pt$conf.int, estimates = pt$estimate, p_value = pt$p.value)`
+    return {text, code};
+  },
+
+  "Plan n for Target ME (Worst‑Case)": () => {
+    const ME = pick([0.02,0.025,0.03,0.035]);
+    const text = `You want a ${95}% CI for a single proportion with margin of error no larger than ME = ${ME}.\nAssuming worst‑case p = 0.5, find the minimum n required. (Hint: n ≈ 1/ME²).`
+    const code = `# Sample size for target ME (worst‑case p=0.5)\n ME <- ${ME}\n n_min <- ceiling(1/ME^2)\n n_min`
+    return {text, code};
+  },
+
+  "Plan n with Pilot p": () => {
+    const ME = pick([0.02,0.025,0.03]);
+    const p = pick([0.18,0.25,0.32,0.4,0.6]);
+    const text = `A pilot suggests p ≈ ${p}. For a ${95}% CI with ME ≤ ${ME}, compute the minimum n. (Use n ≈ 4·p·(1−p)/ME²).`
+    const code = `# Sample size with pilot p\n ME <- ${ME}; p <- ${p}\n n_min <- ceiling(4*p*(1-p)/ME^2)\n n_min`
+    return {text, code};
+  },
+
+  "Same Gap, Different n": () => {
+    const gap = pick([0.02,0.03,0.04]);
+    const nSmall1 = rngInt(150,300), nSmall2 = rngInt(150,300);
+    const base = pick([0.20,0.25,0.30,0.35]);
+    const pA1 = base + gap; const pB1 = base;
+    const xA1 = Math.max(1, Math.round(pA1*nSmall1));
+    const xB1 = Math.max(1, Math.round(pB1*nSmall2));
+
+    const nBig1 = rngInt(1500,3000), nBig2 = rngInt(1500,3000);
+    const xA2 = Math.max(1, Math.round(pA1*nBig1));
+    const xB2 = Math.max(1, Math.round(pB1*nBig2));
+
+    const text = `Two separate comparisons each show ~${Math.round(gap*100)}% higher in group A than B.\nStudy 1 (smaller n): A = ${xA1}/${nSmall1}, B = ${xB1}/${nSmall2}.\nStudy 2 (larger n): A = ${xA2}/${nBig1}, B = ${xB2}/${nBig2}.\nFor each study, compute the 95% CI for (pA − pB) and state whether it excludes 0.`
+    const code = `# Same gap, different n — compare CIs\n # Small study\n s <- prop.test(c(${xA1},${xB1}), c(${nSmall1},${nSmall2}))\n # Large study\n l <- prop.test(c(${xA2},${xB2}), c(${nBig1},${nBig2}))\n list(small_CI=s$conf.int, large_CI=l$conf.int, small_p=s$p.value, large_p=l$p.value)`
+    return {text, code};
+  }
+};
+
+// ---------- UI wiring ----------
+const scenarioList = Object.keys(scenarios);
+const scenarioSelect = document.getElementById('scenario');
+scenarioList.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;scenarioSelect.appendChild(o)});
+
+function setContent(id, text){ const el = document.getElementById(id); el.textContent = text; }
+
+function render(){
+  const gen = scenarios[scenarioSelect.value]();
+  setContent('problem', gen.text);
+  setContent('code', gen.code);
+}
+
+scenarioSelect.addEventListener('change', render);
+document.getElementById('randomize').addEventListener('click', render);
+
+// ---------- Clipboard fallbacks ----------
+function selectElementText(el){
+  const range = document.createRange(); range.selectNodeContents(el);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); el.focus();
+}
+function status(el, msg, ok){ el.textContent = msg; el.className = 'status ' + (ok ? 'ok' : 'fail'); }
+async function copyTextFromElement(el, statusEl){
+  const text = el.textContent || '';
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); status(statusEl,'Copied ✔',true); return; }
+    throw new Error('no clipboard');
+  }catch(e){
+    try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; ta.setAttribute('readonly',''); document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); document.body.removeChild(ta); if(ok){status(statusEl,'Copied (fallback) ✔',true); return;} throw new Error('execCommand failed'); }
+    catch(e2){ selectElementText(el); status(statusEl,'Clipboard blocked. Text selected—press Ctrl/⌘+C.',false); }
+  }
+}
+
+const problemEl = document.getElementById('problem');
+const codeEl = document.getElementById('code');
+const problemStatus = document.getElementById('problemStatus');
+const codeStatus = document.getElementById('codeStatus');
+
+document.getElementById('copyProblem').addEventListener('click',()=>copyTextFromElement(problemEl, problemStatus));
+document.getElementById('copyCode').addEventListener('click',()=>copyTextFromElement(codeEl, codeStatus));
+document.getElementById('selectProblem').addEventListener('click',()=>{selectElementText(problemEl);status(problemStatus,'Text selected—press Ctrl/⌘+C.',false)});
+document.getElementById('selectCode').addEventListener('click',()=>{selectElementText(codeEl);status(codeStatus,'Code selected—press Ctrl/⌘+C.',false)});
+
+document.getElementById('downloadCode').addEventListener('click',()=>{
+  const blob = new Blob([codeEl.textContent||''], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='unit2b_practice.R'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(url); a.remove();},0);
+});
+
+// ---------- Mixed set ----------
+function makeOne(){ return scenarios[pick(scenarioList)](); }
+
+document.getElementById('makeSet').addEventListener('click',()=>{
+  const items = [];
+  const used = new Set();
+  // try to cover diverse topics
+  for(const name of scenarioList){ items.push(scenarios[name]()); used.add(name); if(items.length>=5) break; }
+  while(items.length<5){ items.push(makeOne()); }
+  const out = items.map((it,i)=>`Problem ${i+1}:\n${it.text}`).join('\n\n');
+  document.getElementById('setOut').textContent = out;
+});
+
+document.getElementById('copySet').addEventListener('click',()=>{
+  const el = document.getElementById('setOut');
+  const st = document.getElementById('setStatus');
+  copyTextFromElement(el, st);
+});
+
+// initial render
+scenarioSelect.value = scenarioList[0];
+render();
+</script>
+
+
+</body></html>
